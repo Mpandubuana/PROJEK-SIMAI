@@ -34,18 +34,7 @@ const dataAwal = {
     }
   ],
 
-  kerusakan: [
-    {
-      id: "KRS-01",
-      tanggal: "2026-11-20",
-      kodeAset: "INV/SDN1/2025/001",
-      namaBarang: "Proyektor Epson EB-X400",
-      jumlah: 1,
-      tingkat: "Rusak Ringan (Perlu Servis)",
-      keterangan: "Lampu proyektor redup saat digunakan mengajar",
-      status: "Menunggu Tindak Lanjut"
-    }
-  ],
+  kerusakan: [],
 
   pengadaan: [
     {

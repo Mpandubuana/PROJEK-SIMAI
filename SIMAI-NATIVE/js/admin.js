@@ -65,7 +65,7 @@ function renderDashboardAdmin() {
   // 4. Render Tabel Laporan Kerusakan
   const tbodyRusak = document.getElementById("tabel-laporan-kerusakan");
   tbodyRusak.innerHTML = "";
-  data.kerusakan.forEach((k) => {
+  data.kerusakan.forEach((k, i) => {
     let badgeClass = "badge-yellow";
     if (k.status.includes("Disetujui")) badgeClass = "badge-green";
     if (k.status === "Ditolak") badgeClass = "badge-red";
@@ -78,6 +78,7 @@ function renderDashboardAdmin() {
         <td>${k.jumlah} Unit</td>
         <td><strong>${k.tingkat}</strong><br><small style="color: var(--text-secondary);">${k.keterangan}</small></td>
         <td><span class="badge ${badgeClass}">${k.status}</span></td>
+        <td><button type="button" class="btn btn-danger btn-sm" onclick="hapusLaporan(${i})">Hapus</button></td>
       </tr>
     `;
   });
@@ -85,7 +86,7 @@ function renderDashboardAdmin() {
   // 5. Render Tabel Riwayat Pengajuan Pembelian
   const tbodyPengadaan = document.getElementById("tabel-riwayat-pengadaan");
   tbodyPengadaan.innerHTML = "";
-  data.pengadaan.forEach((p) => {
+  data.pengadaan.forEach((p, i) => {
     let badgeClass = "badge-yellow";
     if (p.status === "Disetujui" || p.status === "Dana Disalurkan") badgeClass = "badge-green";
     if (p.status === "Ditolak") badgeClass = "badge-red";
@@ -97,6 +98,7 @@ function renderDashboardAdmin() {
         <td>${p.jumlah} Unit</td>
         <td>${formatRupiah(p.biaya)}</td>
         <td><span class="badge ${badgeClass}">${p.status}</span></td>
+        <td>${p.status === "Menunggu" ? `<button type="button" onclick="editPengadaan(${i})">Edit</button> <button type="button" onclick="hapusPengadaan(${i})">Hapus</button>` : "-"}</td>
       </tr>
     `;
   });
@@ -216,28 +218,59 @@ document.getElementById("form-kerusakan").addEventListener("submit", function (e
 });
 
 // Form Pengajuan Pembelian Aset Baru
+let idxEditPengadaan = null;
+
 document.getElementById("form-pengadaan").addEventListener("submit", function (e) {
   e.preventDefault();
   const data = ambilData();
   const sesi = JSON.parse(localStorage.getItem("sesiLogin"));
-
-  data.pengadaan.push({
-    id: "PGD-0" + (data.pengadaan.length + 1),
-    tanggal: new Date().toISOString().split("T")[0],
-    pengusul: `${sesi.nama} (Admin)`,
+  const isian = {
     namaBarang: document.getElementById("nama-pengadaan").value.trim(),
     kategori: document.getElementById("kategori-pengadaan").value,
     jumlah: Number(document.getElementById("jumlah-usulan").value),
     biaya: Number(document.getElementById("estimasi-biaya").value),
-    alasan: document.getElementById("alasan-usulan").value.trim(),
-    status: "Menunggu"
-  });
+    alasan: document.getElementById("alasan-usulan").value.trim()
+  };
+
+  if (idxEditPengadaan === null) {
+    data.pengadaan.push({
+      id: "PGD-0" + (data.pengadaan.length + 1),
+      tanggal: new Date().toISOString().split("T")[0],
+      pengusul: `${sesi.nama} (Admin)`,
+      ...isian,
+      status: "Menunggu"
+    });
+  } else {
+    Object.assign(data.pengadaan[idxEditPengadaan], isian);
+    idxEditPengadaan = null;
+  }
 
   simpanData(data);
   this.reset();
-  alert("✅ Pengajuan pembelian berhasil dikirim ke Kepala Sekolah.");
+  alert("✅ Pengajuan pembelian berhasil disimpan.");
   renderDashboardAdmin();
 });
+
+function editPengadaan(index) {
+  const p = ambilData().pengadaan[index];
+  idxEditPengadaan = index;
+  document.getElementById("nama-pengadaan").value = p.namaBarang;
+  document.getElementById("kategori-pengadaan").value = p.kategori;
+  document.getElementById("jumlah-usulan").value = p.jumlah;
+  document.getElementById("estimasi-biaya").value = p.biaya;
+  document.getElementById("alasan-usulan").value = p.alasan;
+  document.getElementById("form-pengadaan").scrollIntoView({ behavior: "smooth" });
+}
+
+function hapusPengadaan(index) {
+  if (!confirm("Hapus pengajuan ini?")) return;
+  const data = ambilData();
+  data.pengadaan.splice(index, 1);
+  idxEditPengadaan = null;
+  document.getElementById("form-pengadaan").reset();
+  simpanData(data);
+  renderDashboardAdmin();
+}
 
 // Form Data Master Kategori & Lokasi
 document.getElementById("form-master-kategori").addEventListener("submit", function (e) {
@@ -378,4 +411,22 @@ function hapusAkun(index) {
     batalEditAkun();
     renderDashboardAdmin();
   }
+}
+
+function hapusLaporan(index) {
+  const data = ambilData();
+  const laporan = data.kerusakan[index];
+  if (!confirm(`Hapus laporan "${laporan.namaBarang}"?`)) return;
+
+  if (laporan.status === "Menunggu Tindak Lanjut") {
+    const aset = data.aset.find((a) => a.kode === laporan.kodeAset);
+    if (aset) {
+      aset.rusak = Math.max(0, aset.rusak - laporan.jumlah);
+      aset.baik += laporan.jumlah;
+    }
+  }
+
+  data.kerusakan.splice(index, 1);
+  simpanData(data);
+  renderDashboardAdmin();
 }
