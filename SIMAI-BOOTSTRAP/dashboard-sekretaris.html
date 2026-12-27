@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Sekretaris Sekolah - Sistem Inventaris Aset SDN 1 Garawangi</title>
+  <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <div class="dashboard-wrapper">
+    <aside class="sidebar">
+      <div class="brand">
+        <h3>SDN 1 Garawangi</h3>
+        <span>Role: Sekretaris Sekolah</span>
+      </div>
+      <nav class="nav-menu">
+        <a href="#ringkasan" class="active">📊 Dashboard Statistik</a>
+        <a href="#penyaluran-dana">💸 Menyalurkan Dana</a>
+        <a href="#riwayat-dana">🗂️ Riwayat Penyaluran</a>
+        <a href="#" onclick="logout()" class="logout">🚪 Logout</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <h2>Dashboard Keuangan & Administrasi Sekretaris Sekolah</h2>
+        <div class="user-profile">
+          <span>Sekretaris: <strong id="nama-user-login">Ibu Siti Rahmawati, S.AP.</strong></span>
+          <button type="button" id="theme-toggle" class="btn-theme" onclick="toggleTema()" title="Ganti Mode Terang/Gelap">🌙</button>
+        </div>
+      </header>
+
+      <!-- 1. Melihat Dashboard Statistik -->
+      <section id="ringkasan" class="cards-grid">
+        <div class="card shadow-sm">
+          <h4>Siap Salur Dana</h4>
+          <p class="card-num" id="sek-siap">0 Pengajuan</p>
+        </div>
+        <div class="card shadow-sm">
+          <h4>Dana Tersalurkan</h4>
+          <p class="card-num" id="sek-selesai">0 Transaksi</p>
+        </div>
+        <div class="card shadow-sm">
+          <h4>Total Anggaran Cair</h4>
+          <p class="card-num" id="sek-nominal">Rp 0</p>
+        </div>
+        <div class="card shadow-sm">
+          <h4>Total Aset Terdata</h4>
+          <p class="card-num" id="sek-aset">0 Unit</p>
+        </div>
+      </section>
+
+      <!-- 2. Menyalurkan Dana Pembelian -->
+      <section id="penyaluran-dana" class="content-box shadow-sm">
+        <h3>💸 Menyalurkan Dana Pembelian Aset (Disetujui Kepala Sekolah)</h3>
+        <form id="form-penyaluran">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="pilih-pengadaan">Pilih Pengajuan Pembelian yang Disetujui</label>
+              <select class="form-select" id="pilih-pengadaan" required></select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="nomor-bukti">Nomor Bukti Pencairan / BAST</label>
+              <input class="form-control" type="text" id="nomor-bukti" placeholder="Contoh: 421.2/045/KUITANSI-SDN1/2026" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="sumber-dana">Sumber Anggaran Sekolah</label>
+              <select class="form-select" id="sumber-dana" required>
+                <option value="Dana BOS Reguler">Dana BOS Reguler</option>
+                <option value="Hibah Pemerintah Daerah">Hibah Pemerintah Daerah</option>
+                <option value="Anggaran Komite Sekolah">Anggaran Komite Sekolah</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="tgl-salur">Tanggal Penyaluran Dana</label>
+              <input class="form-control" type="date" id="tgl-salur" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="penerima-dana">Penerima / Keterangan Penyaluran</label>
+            <input class="form-control" type="text" id="penerima-dana" placeholder="Contoh: Diserahkan ke Admin Sarpras untuk pembelian langsung" required>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Salurkan Dana Pembelian</button>
+        </form>
+      </section>
+
+      <!-- Riwayat Penyaluran Dana -->
+      <section id="riwayat-dana" class="content-box shadow-sm">
+        <h3>🗂️ Riwayat Penyaluran Dana Pembelian</h3>
+        <div class="table-responsive">
+          <table class="table table-striped table-hover align-middle">
+            <thead>
+              <tr>
+                <th>No. Bukti / BAST</th>
+                <th>Tanggal</th>
+                <th>Nama Barang</th>
+                <th>Jumlah</th>
+                <th>Nominal Dana</th>
+                <th>Sumber Anggaran</th>
+                <th>Penerima</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tabel-penyaluran"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/sekretaris.js"></script>
+</body>
+</html>

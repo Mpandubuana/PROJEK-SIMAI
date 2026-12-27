@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Login - Sistem Inventaris Aset SDN 1 Garawangi
+    </title>
+
+    <!-- ========================= -->
+    <!-- BOOTSTRAP CSS -->
+    <!-- ========================= -->
+    <link rel="stylesheet"
+          href="vendor/bootstrap/css/bootstrap.min.css">
+
+    <!-- ========================= -->
+    <!-- CUSTOM CSS SIMAI -->
+    <!-- ========================= -->
+    <link rel="stylesheet"
+          href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- CONTAINER LOGIN -->
+    <!-- ========================= -->
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-12 col-md-8 col-lg-5">
+
+                <div class="login-container card shadow-sm">
+
+                    <!-- TOMBOL DARK MODE -->
+                    <button
+                        type="button"
+                        id="theme-toggle"
+                        class="btn-theme"
+                        onclick="toggleTema()"
+                        title="Ganti Mode Warna"
+                        style="
+                            position: absolute;
+                            top: 1.2rem;
+                            right: 1.2rem;
+                        "
+                    >
+                        🌙
+                    </button>
+
+                    <!-- JUDUL -->
+                    <div class="card-body">
+
+                        <h2>
+                            Sistem Inventaris Aset
+                        </h2>
+
+                        <p>
+                            SDN 1 Garawangi
+                        </p>
+
+                        <!-- ========================= -->
+                        <!-- PESAN ERROR LOGIN -->
+                        <!-- ========================= -->
+                        <div
+                            id="error-msg"
+                            class="alert alert-danger"
+                            style="display: none;"
+                            role="alert"
+                        ></div>
+
+                        <!-- ========================= -->
+                        <!-- FORM LOGIN -->
+                        <!-- ========================= -->
+                        <form id="login-form">
+
+                            <!-- USERNAME -->
+                            <div class="mb-3">
+
+                                <label
+                                    for="username"
+                                    class="form-label"
+                                >
+                                    Username
+                                </label>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="username"
+                                    placeholder="Masukkan username"
+                                    required
+                                >
+
+                            </div>
+
+                            <!-- PASSWORD -->
+                            <div class="mb-3">
+
+                                <label
+                                    for="password"
+                                    class="form-label"
+                                >
+                                    Password
+                                </label>
+
+                                <input
+                                    type="password"
+                                    class="form-control"
+                                    id="password"
+                                    placeholder="Masukkan password"
+                                    required
+                                >
+
+                            </div>
+
+                            <!-- TOMBOL LOGIN -->
+                            <div class="d-grid">
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-primary"
+                                >
+                                    Login
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                        <!-- ========================= -->
+                        <!-- INFORMASI AKUN -->
+                        <!-- ========================= -->
+                        <div
+                            class="mt-4 p-3 rounded"
+                            style="
+                                background-color: var(--bg-page);
+                                border: 1px dashed var(--border-color);
+                                font-size: 0.78rem;
+                            "
+                        >
+
+                            <p
+                                class="fw-bold mb-2 text-start"
+                                style="color: var(--text-primary);"
+                            >
+                                📌 Username and Password
+                            </p>
+
+                            <ul
+                                class="mb-0 ps-3 text-start"
+                                style="
+                                    color: var(--text-secondary);
+                                    line-height: 1.5;
+                                "
+                            >
+
+                                <li>
+                                    <strong>Admin:</strong>
+                                    <code>admin</code> /
+                                    <code>admin123</code>
+                                </li>
+
+                                <li>
+                                    <strong>Kepala Sekolah:</strong>
+                                    <code>kepsek</code> /
+                                    <code>kepsek123</code>
+                                </li>
+
+                                <li>
+                                    <strong>Sekretaris Sekolah:</strong>
+                                    <code>sekretaris</code> /
+                                    <code>sekretaris123</code>
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- BOOTSTRAP JAVASCRIPT -->
+    <!-- ========================= -->
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- ========================= -->
+    <!-- CUSTOM JAVASCRIPT SIMAI -->
+    <!-- ========================= -->
+    <script src="js/auth.js"></script>
+
+</body>
+</html>
